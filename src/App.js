@@ -11,6 +11,8 @@ import Home from './pages/home';
 import Mobilefooter from '../src/components/mobilefooter';
 import { ToastContainer } from 'react-toastify';
 import { startMediaAlt } from './utils/mediaAlt';
+import { refreshRecentlyViewedFromApi } from './utils/refreshRecentlyViewed';
+import { store } from './app/store';
 import 'react-toastify/dist/ReactToastify.css';
 // Load a page on demand. If its file is missing (a new version was deployed while this tab was
 // open), reload once to get the new version instead of showing a blank page.
@@ -104,6 +106,8 @@ function ScrollToTop() {
 function App() {
   // Alt text set in admin → Media Library, applied to matching images on every page
   useEffect(() => { startMediaAlt(); }, []);
+  // Saved "Recently viewed" products: refresh images (S3) and prices once per page load
+  useEffect(() => { refreshRecentlyViewedFromApi(store); }, []);
   return (
         <Router basename="/">
         <ScrollToTop />

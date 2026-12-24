@@ -99,6 +99,19 @@ const productsSlice = createSlice({
       state.recentlyViewed = updated;
       saveToLocalStorage(updated);
     },
+    // Saved "Recently viewed" items are snapshots from when the product was opened: refresh them with
+    // current data from the API (image addresses – now on S3 –, title, price, slug). Products the API
+    // no longer returns (unpublished / deleted) are dropped. Order is kept.
+    refreshRecentlyViewed: (state, action) => {
+      const fresh = Array.isArray(action?.payload) ? action.payload : null;
+      if (!fresh) return;
+      const byId = new Map(fresh.map((p) => [String(p.id), p]));
+      const updated = (state.recentlyViewed || [])
+        .filter((item) => item && byId.has(String(item.id)))
+        .map((item) => ({ ...item, ...byId.get(String(item.id)) }));
+      state.recentlyViewed = updated;
+      saveToLocalStorage(updated);
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -134,6 +147,7 @@ export const {
   incrementOffset,
   setFilters,
   addRecentlyViewedProduct,
+  refreshRecentlyViewed,
 } = productsSlice.actions;
 
 export default productsSlice.reducer;
