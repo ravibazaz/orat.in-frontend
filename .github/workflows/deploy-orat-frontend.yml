@@ -19,10 +19,11 @@ env:
   S3_BUCKET: orat.in
   CLOUDFRONT_DISTRIBUTION_ID: E8ZBL2K3HVP57
   AWS_SECRET_NAME: prod/orat/frontend
-  BUILD_DIR: dist
+  BUILD_DIR: build
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -44,44 +45,18 @@ jobs:
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
+          audience: sts.amazonaws.com
 
-      - name: Fetch frontend configuration and build
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          import re
-          import subprocess
+      - name: Fetch frontend environment variables
+        uses: aws-actions/aws-secretsmanager-get-secrets@v4
+        with:
+          secret-ids: |
+            ,${{ env.AWS_SECRET_NAME }}
+          parse-json-secrets: true
+          name-transformation: none
 
-          raw = subprocess.check_output([
-              "aws", "secretsmanager", "get-secret-value",
-              "--secret-id", os.environ["AWS_SECRET_NAME"],
-              "--region", os.environ["AWS_REGION"],
-              "--query", "SecretString",
-              "--output", "text",
-          ], text=True)
-
-          config = json.loads(raw)
-          if not isinstance(config, dict):
-              raise SystemExit("The frontend secret must be a JSON object.")
-
-          build_env = os.environ.copy()
-          for key in (
-              "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN",
-              "ACTIONS_ID_TOKEN_REQUEST_URL", "ACTIONS_ID_TOKEN_REQUEST_TOKEN",
-          ):
-              build_env.pop(key, None)
-
-          for key, value in config.items():
-              if not re.fullmatch(r"(?:VITE_|REACT_APP_)[A-Za-z0-9_]+", key):
-                  raise SystemExit(f"Unsupported frontend variable name: {key}")
-              if not isinstance(value, str):
-                  raise SystemExit(f"Frontend variable must be a string: {key}")
-              build_env[key] = value
-
-          subprocess.run(["npm", "run", "build"], env=build_env, check=True)
-          PY
+      - name: Build React application
+        run: npm run build
 
       - name: Verify build output
         run: test -s "$BUILD_DIR/index.html"
