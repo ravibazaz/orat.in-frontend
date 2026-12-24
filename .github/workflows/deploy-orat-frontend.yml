@@ -1,0 +1,108 @@
+name: Deploy ORAT Frontend to AWS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: orat-frontend-production
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ap-south-1
+  S3_BUCKET: orat.in
+  CLOUDFRONT_DISTRIBUTION_ID: E8ZBL2K3HVP57
+  AWS_SECRET_NAME: prod/orat/frontend
+  BUILD_DIR: dist
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Fetch frontend configuration and build
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+
+          raw = subprocess.check_output([
+              "aws", "secretsmanager", "get-secret-value",
+              "--secret-id", os.environ["AWS_SECRET_NAME"],
+              "--region", os.environ["AWS_REGION"],
+              "--query", "SecretString",
+              "--output", "text",
+          ], text=True)
+
+          config = json.loads(raw)
+          if not isinstance(config, dict):
+              raise SystemExit("The frontend secret must be a JSON object.")
+
+          build_env = os.environ.copy()
+          for key in (
+              "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN",
+              "ACTIONS_ID_TOKEN_REQUEST_URL", "ACTIONS_ID_TOKEN_REQUEST_TOKEN",
+          ):
+              build_env.pop(key, None)
+
+          for key, value in config.items():
+              if not re.fullmatch(r"(?:VITE_|REACT_APP_)[A-Za-z0-9_]+", key):
+                  raise SystemExit(f"Unsupported frontend variable name: {key}")
+              if not isinstance(value, str):
+                  raise SystemExit(f"Frontend variable must be a string: {key}")
+              build_env[key] = value
+
+          subprocess.run(["npm", "run", "build"], env=build_env, check=True)
+          PY
+
+      - name: Verify build output
+        run: test -s "$BUILD_DIR/index.html"
+
+      - name: Upload static assets to S3
+        run: |
+          aws s3 sync "$BUILD_DIR/" "s3://$S3_BUCKET/" \
+            --exclude "index.html" \
+            --exclude ".env*" \
+            --cache-control "public,max-age=300" \
+            --only-show-errors
+
+      - name: Upload index.html last
+        run: |
+          aws s3 cp "$BUILD_DIR/index.html" "s3://$S3_BUCKET/index.html" \
+            --content-type "text/html" \
+            --cache-control "no-cache,no-store,must-revalidate" \
+            --only-show-errors
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
+            --paths "/*"
