@@ -1,0 +1,212 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head>
+<meta charset="utf-8">
+<title>ORAT Website – Full Site Documentation</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.4; color: #222; max-width: 900px; margin: 40px auto; padding: 0 24px; }
+  h1 { font-size: 22pt; color: #111; border-bottom: 2px solid #333; padding-bottom: 8px; }
+  h2 { font-size: 16pt; color: #111; margin-top: 28px; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+  h3 { font-size: 13pt; color: #333; margin-top: 18px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; }
+  th, td { border: 1px solid #999; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f0f0f0; }
+  ul, ol { margin: 8px 0 16px 20px; }
+  .meta { color: #555; margin-bottom: 24px; }
+  .note { background: #fff8e6; border-left: 4px solid #e6a800; padding: 10px 14px; margin: 16px 0; }
+  pre { background: #f5f5f5; padding: 12px; font-family: Consolas, monospace; font-size: 10pt; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<h1>ORAT Website – Full Site Documentation</h1>
+<div class="meta">
+  <p><b>Project:</b> ORAT Frontend (Customer Storefront)<br>
+  <b>Live site:</b> https://orat.in/<br>
+  <b>Document type:</b> Site overview (product / pages / flows — not developer code guide)<br>
+  <b>Last updated:</b> 25 September 2026</p>
+</div>
+
+<h2>1. What the site is</h2>
+<p>ORAT is an online fashion and lifestyle storefront. Customers can browse designer wear, sarees, jewellery, wedding collections, kidswear, decor, gift cards, and related content; add items to cart/wishlist; check out with address and payment; and manage their account.</p>
+<p>The public website is the <b>customer-facing shop</b>. Product data, login, cart, orders, and content are driven by a separate admin/backend system.</p>
+
+<h2>2. Who uses the site</h2>
+<table>
+  <tr><th>User type</th><th>What they do</th></tr>
+  <tr><td>Guest shopper</td><td>Browse home, categories, products, blogs; may need login for checkout/wishlist sync</td></tr>
+  <tr><td>Registered customer</td><td>Login (email/OTP/Google/Facebook), cart, wishlist, addresses, orders, profile, credits, gift cards</td></tr>
+  <tr><td>Appointment seeker</td><td>Book stylist / store appointment</td></tr>
+  <tr><td>Content reader</td><td>Blogs, FAQs, shipping/return policies, about us</td></tr>
+</table>
+
+<h2>3. Global layout (every page)</h2>
+<ul>
+  <li><b>Header</b> – logo, navigation/menu, search, account, wishlist, cart</li>
+  <li><b>Main content</b> – changes per page</li>
+  <li><b>Footer</b> – links, policies, payment logos, app badges (where shown)</li>
+  <li><b>Mobile footer</b> – bottom navigation on phones (hidden on product detail and wishlist)</li>
+  <li><b>Toasts</b> – short success/error messages</li>
+  <li><b>Login / signup modals</b> – from header when not logged in</li>
+  <li><b>Timer / promo modal</b> – can appear site-wide</li>
+</ul>
+
+<h2>4. Complete page map (URLs)</h2>
+
+<h3>4.1 Shopping &amp; catalogue</h3>
+<table>
+  <tr><th>URL</th><th>Page</th><th>What the customer sees</th></tr>
+  <tr><td>/</td><td>Home</td><td>Hero banners and shop sections (admin can show/hide)</td></tr>
+  <tr><td>/category</td><td>Category</td><td>Category browsing</td></tr>
+  <tr><td>/products</td><td>Products listing</td><td>Product grid with filters/sort</td></tr>
+  <tr><td>/products/productdetails/:id</td><td>Product detail</td><td>Images, price, size/colour, add to cart/wishlist</td></tr>
+  <tr><td>/designers</td><td>Designers</td><td>Designer listing / highlights</td></tr>
+  <tr><td>/best-sellers</td><td>Best sellers</td><td>Best-selling products</td></tr>
+  <tr><td>/giftcards</td><td>Gift cards</td><td>Gift card catalogue</td></tr>
+  <tr><td>/giftdetails/:id</td><td>Gift card detail</td><td>Single gift card details</td></tr>
+</table>
+
+<h3>4.2 Cart &amp; checkout</h3>
+<table>
+  <tr><th>URL</th><th>Page</th><th>What the customer sees</th></tr>
+  <tr><td>/checkout</td><td>Checkout / cart</td><td>Cart items, totals, coupons, proceed to address</td></tr>
+  <tr><td>/address</td><td>Shipping &amp; billing</td><td>Select or add address, then continue to payment</td></tr>
+  <tr><td>/payment</td><td>Payment</td><td>Review totals, agree T&amp;C, pay via Razorpay</td></tr>
+  <tr><td>/ordersuccess/:id</td><td>Order thank you</td><td>Order confirmation</td></tr>
+</table>
+<p><b>Typical purchase path:</b> Home / Products → Product detail → Add to cart → Checkout → Address → Payment → Success</p>
+
+<h3>4.3 Account &amp; customer area</h3>
+<table>
+  <tr><th>URL</th><th>Page</th><th>What the customer sees</th></tr>
+  <tr><td>/myaccount</td><td>My account</td><td>Account hub</td></tr>
+  <tr><td>/personalDetails</td><td>Personal details</td><td>Profile update</td></tr>
+  <tr><td>/orderhistory</td><td>Order history</td><td>Past orders</td></tr>
+  <tr><td>/addaddress</td><td>Manage addresses</td><td>Add / edit / delete addresses</td></tr>
+  <tr><td>/wishlist</td><td>Wishlist</td><td>Saved products</td></tr>
+  <tr><td>/credits</td><td>Credits</td><td>Store credits</td></tr>
+  <tr><td>/settings</td><td>Settings</td><td>Account settings</td></tr>
+</table>
+
+<h3>4.4 Content &amp; services</h3>
+<table>
+  <tr><th>URL</th><th>Page</th></tr>
+  <tr><td>/blogs</td><td>Blogs list</td></tr>
+  <tr><td>/blogdetails/:id</td><td>Blog detail</td></tr>
+  <tr><td>/book-appointment</td><td>Book appointment</td></tr>
+</table>
+
+<h3>4.5 CMS / help / legal</h3>
+<table>
+  <tr><th>URL</th><th>Page</th></tr>
+  <tr><td>/about-us</td><td>About Us</td></tr>
+  <tr><td>/how-to-shop</td><td>How to Shop</td></tr>
+  <tr><td>/contact</td><td>Contact</td></tr>
+  <tr><td>/shipping-information</td><td>Shipping Information</td></tr>
+  <tr><td>/return-and-exchange</td><td>Return &amp; Exchange</td></tr>
+  <tr><td>/faqs</td><td>FAQs</td></tr>
+  <tr><td>/terms-and-conditions</td><td>Terms &amp; Conditions</td></tr>
+  <tr><td>/privacy-cookie-policy</td><td>Privacy &amp; Cookie Policy</td></tr>
+</table>
+
+<h2>5. Homepage sections</h2>
+<p>Home is built from merchandising blocks. Admin can turn sections on/off. Typical blocks:</p>
+<ul>
+  <li>Main banner / sub-banner</li>
+  <li>Flash sale / last chance to buy</li>
+  <li>Recently viewed products</li>
+  <li>Wedding tales</li>
+  <li>Designers on discount / highlight designer</li>
+  <li>Celebrating sarees / shop by occasion</li>
+  <li>Eid picks / handpicked deals</li>
+  <li>Jewellery cabinet</li>
+  <li>Decor / junior (kids)</li>
+  <li>Celebrity closet / celebratory must-haves</li>
+  <li>Best-selling designers</li>
+  <li>Stores / studio</li>
+  <li>Watch and shop / other promo strips</li>
+</ul>
+
+<h2>6. Main customer journeys</h2>
+<h3>6.1 Browse &amp; buy</h3>
+<ol>
+  <li>Land on Home or open Category / Products / Best sellers / Designers.</li>
+  <li>Open a product.</li>
+  <li>Choose size/colour if required; add to cart or wishlist.</li>
+  <li>Open cart/checkout; review price, discount, tax.</li>
+  <li>Login if required.</li>
+  <li>Choose or add shipping (and billing) address.</li>
+  <li>Pay with Razorpay.</li>
+  <li>See order success.</li>
+</ol>
+<h3>6.2 Account</h3>
+<ol>
+  <li>Login (password, OTP, Google, or Facebook).</li>
+  <li>Update personal details; manage addresses; view orders; use wishlist and credits; change settings.</li>
+</ol>
+<h3>6.3 Gift cards / Appointment / Content</h3>
+<ul>
+  <li>Gift cards → detail → purchase flow</li>
+  <li>Book Appointment → submit form</li>
+  <li>Blogs, Contact, FAQ, Shipping, Returns, Policies</li>
+</ul>
+
+<h2>7. Key site features</h2>
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td>Catalogue</td><td>Products with images, price, sale price, filters</td></tr>
+  <tr><td>Search</td><td>Product search from header</td></tr>
+  <tr><td>Cart</td><td>Add, update qty, remove; totals with discount/tax</td></tr>
+  <tr><td>Coupons</td><td>Can apply on checkout/payment totals</td></tr>
+  <tr><td>Wishlist</td><td>Save products</td></tr>
+  <tr><td>Addresses</td><td>Multiple shipping/billing addresses</td></tr>
+  <tr><td>Payments</td><td>Razorpay checkout</td></tr>
+  <tr><td>Orders</td><td>Place after payment; history in account</td></tr>
+  <tr><td>Auth</td><td>Register, login, OTP, social login, forgot password</td></tr>
+  <tr><td>Responsive</td><td>Desktop + mobile; mobile footer nav</td></tr>
+  <tr><td>Blogs &amp; CMS</td><td>Content and policy pages</td></tr>
+  <tr><td>Appointment</td><td>Booking form</td></tr>
+  <tr><td>Shipping estimate</td><td>BlueDart pincode ETA — not fully live on address/payment UI</td></tr>
+</table>
+
+<h2>8. Checkout &amp; payment (site behaviour)</h2>
+<p><b>Address:</b> Select or add shipping address (name, street, zip, city, state dropdown, country, mobile). Billing same as shipping option. Continue to payment.</p>
+<p><b>Payment:</b> Review details → agree T&amp;C → PAY NOW → Razorpay window → order placed on success.</p>
+<p><b>Modes:</b> Test/sandbox Key ID for local testing; Live Key ID for production. Secret stays on backend only.</p>
+
+<h2>9. Known site problems / gaps</h2>
+<div class="note">
+  <p><b>9.1 Pincode does not set State/City</b><br>
+  On Add Shipping Address, Zip/Postal Code does not auto-fill or filter State/City. Customer picks State manually; mismatched pincode + state is possible.<br>
+  See also: <i>docs/address-pincode-site-problem.md</i></p>
+</div>
+<p><b>9.2 BlueDart delivery ETA</b> exists for pincode-based delivery time but is not actively shown on address/payment for the customer today.</p>
+<p><b>9.3 Address quality risk</b> — manual city/state can send wrong addresses to shipping/support.</p>
+
+<h2>10. Environments</h2>
+<table>
+  <tr><th>Environment</th><th>Purpose</th></tr>
+  <tr><td>Local</td><td>Developer machine; usually http://localhost:3000</td></tr>
+  <tr><td>Production</td><td>https://orat.in/</td></tr>
+  <tr><td>Admin / API</td><td>Backend (e.g. admin.orat.in or local backend)</td></tr>
+</table>
+
+<h2>11. Site map (tree)</h2>
+<pre>
+ORAT Site
+├── Home
+├── Shop (Category, Products, PDP, Designers, Best Sellers, Gift Cards)
+├── Checkout (Cart, Address, Payment, Order Success)
+├── Account (My Account, Personal Details, Orders, Addresses, Wishlist, Credits, Settings)
+├── Services (Book Appointment)
+├── Content (Blogs, About, How to Shop, Contact, FAQs)
+└── Legal (Shipping, Returns, Terms, Privacy)
+</pre>
+
+<h2>12. One-page summary</h2>
+<p>ORAT is a full e-commerce fashion site: browse merchandised home and catalogue, manage cart and wishlist, check out with address and Razorpay, and use account, blogs, policies, and appointment booking.</p>
+<p>Main documented UX gap: <b>pincode does not drive state/city</b>, and <b>BlueDart delivery estimates are not fully wired into what the customer sees</b> at address/payment.</p>
+
+<p><i>End of document</i></p>
+
+</body>
+</html>

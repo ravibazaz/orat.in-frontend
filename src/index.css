@@ -1,0 +1,127 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+
+.mega-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: block !important;
+  width: 100vw;
+  background: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.MenuItem:hover .mega-dropdown,
+.mega-dropdown.visible {
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+.whatmore-events-carousel-landscape.premium-carousel-landscape{
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+
+/* Watch & Shop — Whatmore carousel */
+.watch-and-shop .SectionTitle {
+  margin-bottom: 4px !important;
+}
+
+.watch-and-shop-shell {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  overflow: hidden;
+}
+
+.watch-and-shop-shell.status-empty {
+  min-height: 0;
+}
+
+.watch-and-shop-widget {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.watch-and-shop-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  gap: 12px;
+  padding: 8px 4px 16px;
+  overflow: hidden;
+  pointer-events: none;
+  background: #fff;
+}
+
+.watch-and-shop-skeleton-card {
+  flex: 0 0 42%;
+  max-width: 180px;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #f0f0f0 0%, #e6e6e6 45%, #f0f0f0 100%);
+  background-size: 200% 100%;
+  animation: watchShopShimmer 1.2s ease-in-out infinite;
+}
+
+.watch-and-shop-empty {
+  padding: 28px 12px;
+  text-align: center;
+  color: #757575;
+  font-size: 14px;
+}
+
+.watch-and-shop-empty p {
+  margin: 0;
+}
+
+@keyframes watchShopShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.watch-and-shop .whatmore-base,
+.watch-and-shop .whatmore-render-root {
+  width: 100%;
+}
+
+.watch-and-shop .whatmore-render-root {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media only screen and (max-width: 959px) {
+  .watch-and-shop-shell {
+    min-height: 240px;
+    margin: 0 -2px;
+  }
+
+  .watch-and-shop-skeleton-card {
+    flex-basis: 46%;
+    max-width: 150px;
+    border-radius: 8px;
+  }
+
+  .watch-and-shop .SectionTitle h1 {
+    font-size: 16px;
+    line-height: 22px;
+  }
+}
