@@ -574,7 +574,7 @@ import { FaHeart, FaRegHeart, FaWhatsapp } from "react-icons/fa";
 import { IoMdClose } from "react-icons/io";
 import { RotatingLines } from "react-loader-spinner";
 import { toast } from "react-toastify";
-import { Emptycart, Razorpay } from "../image";
+import { Emptycart } from "../image";
 import Footer from "../components/footer";
 import Loader from "../components/Loader";
 import Trending from "../components/trending";
@@ -592,7 +592,6 @@ import {
 import {
   getAllCartsd,
   changeSizeintoCart,
-  updatecartCount,
   removeFromCart,
   getTotals,
   setCartItems,

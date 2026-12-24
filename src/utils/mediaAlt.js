@@ -11,11 +11,14 @@ export function fileNameFromSrc(src) {
   if (!src) return "";
   const clean = String(src).split(/[?#]/)[0];
   const last = clean.substring(clean.lastIndexOf("/") + 1);
+  let name;
   try {
-    return decodeURIComponent(last).toLowerCase();
+    name = decodeURIComponent(last).toLowerCase();
   } catch (e) {
-    return last.toLowerCase();
+    name = last.toLowerCase();
   }
+  // optimized copy on S3: ".../optimized/uploads/x.jpg.webp" is the image "x.jpg"
+  return name.replace(/\.(jpe?g|png|webp)\.webp$/, ".$1");
 }
 
 export function applyAlt(img, altByFile) {

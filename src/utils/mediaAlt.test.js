@@ -5,6 +5,7 @@ describe("media alt from admin", () => {
     expect(fileNameFromSrc("https://admin.orat.in/public/uploads/68a9c99d17403_ORAT31639.JPG")).toBe("68a9c99d17403_orat31639.jpg");
     expect(fileNameFromSrc("http://localhost:8000/public/upload/banner/a%20b.webp?v=2#x")).toBe("a b.webp");
     expect(fileNameFromSrc("")).toBe("");
+    expect(fileNameFromSrc("https://s3.ap-south-1.amazonaws.com/archive.orat.in/optimized/uploads/ORAT1.JPG.webp")).toBe("orat1.jpg");
   });
 
   test("applies admin alt, leaves other images alone", () => {
